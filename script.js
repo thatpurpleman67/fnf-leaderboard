@@ -3,7 +3,7 @@ const SHEET_ID = "1Oo5MTM8-L9guQsf4Yawboz9crOUMUnsI9ywGs5LHL88";
 const GOOGLE_FORM_URL = "https://forms.gle/mZVc2SnYGg7fti8J9";
 
 document.getElementById("submit-btn").href = GOOGLE_FORM_URL;
-const SHEET_URL = `https://elk.sh{1Oo5MTM8-L9guQsf4Yawboz9crOUMUnsI9ywGs5LHL88}/Songs`;
+const SHEET_URL = `https://opensheet.elk.sh/1Oo5MTM8-L9guQsf4Yawboz9crOUMUnsI9ywGs5LHL88/Songs`;
 
 let allSongs = [];
 let currentTab = "4k";
