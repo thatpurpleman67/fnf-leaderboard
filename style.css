@@ -7,6 +7,8 @@ body {
   padding: 20px;
 }
 
+.hidden { display: none !important; }
+
 .top-bar {
   display: flex;
   justify-content: space-between;
@@ -16,14 +18,29 @@ body {
   margin-bottom: 16px;
 }
 
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-pill {
+  background: #1e1e28;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  border: 1px solid #333;
+}
+
 .submit-btn {
   background: #238636;
   color: #fff;
-  text-decoration: none;
+  border: none;
   padding: 10px 16px;
   border-radius: 6px;
   font-weight: bold;
   font-size: 0.9rem;
+  cursor: pointer;
 }
 
 .submit-btn:hover { background: #2ea043; }
@@ -56,12 +73,23 @@ body {
   border-color: #d97706;
 }
 
+.mod-tab.active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+}
+
 .card {
   background: #1a1a22;
   border: 1px solid #2b2b36;
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
+}
+
+.card.completed-card {
+  background: #11261a;
+  border: 1.5px solid #2ea043;
+  box-shadow: 0 0 12px rgba(46, 160, 67, 0.18);
 }
 
 .card-header {
@@ -90,12 +118,24 @@ body {
   font-weight: bold;
 }
 
+.star-1 { background: #3f3f46; color: #e4e4e7; }
+.star-2 { background: #15803d; color: #dcfce7; }
+.star-3 { background: #0369a1; color: #e0f2fe; }
+.star-4 { background: #7e22ce; color: #f3e8ff; }
+.star-5 { background: #b91c1c; color: #fee2e2; }
+.star-6 { background: linear-gradient(45deg, #ff2a85, #f59e0b); color: #fff; }
+
 .key-badge { background: #3b82f6; color: #fff; }
 .pts-badge { background: #2c2c3a; color: #fbbf24; }
 
 .meta { color: #a0a0b0; font-size: 0.9rem; }
 
-.links-row { margin-top: 12px; }
+.links-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
 .btn-link {
   display: inline-block;
@@ -104,10 +144,15 @@ body {
   font-size: 0.85rem;
   font-weight: bold;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
 }
 
 .mod-btn { background: #ff2a85; color: #fff; }
 .unreleased-tag { background: #2c2c38; color: #999; }
+.completed-tag { background: #238636; color: #fff; }
+.pending-tag { background: #92400e; color: #fef3c7; }
+.quick-add-btn { background: #238636; color: #fff; }
 
 .video-list {
   margin-top: 12px;
@@ -126,11 +171,46 @@ body {
 
 .video-list a:hover { text-decoration: underline; }
 
-/* 6-Tier Star Rating Badges */
-.star-badge { font-weight: bold; }
-.star-1 { background: #3f3f46; color: #e4e4e7; } /* 1★ Gray */
-.star-2 { background: #15803d; color: #dcfce7; } /* 2★ Green */
-.star-3 { background: #0369a1; color: #e0f2fe; } /* 3★ Blue */
-.star-4 { background: #7e22ce; color: #f3e8ff; } /* 4★ Purple */
-.star-5 { background: #b91c1c; color: #fee2e2; } /* 5★ Crimson */
-.star-6 { background: linear-gradient(45deg, #ff2a85, #f59e0b); color: #fff; } /* 6★ Mythic */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: #1a1a24;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-box input {
+  background: #111116;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 0.85rem;
+  margin: 0;
+}
