@@ -1,0 +1,127 @@
+body {
+  background-color: #111116;
+  color: #f4f4f8;
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.submit-btn {
+  background: #238636;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.submit-btn:hover { background: #2ea043; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  background: #1b1b24;
+  color: #aaa;
+  border: 1px solid #2e2e3a;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tab-btn.active {
+  background: #ff2a85;
+  color: #fff;
+  border-color: #ff2a85;
+}
+
+.leaderboard-tab.active {
+  background: #d97706;
+  border-color: #d97706;
+}
+
+.card {
+  background: #1a1a22;
+  border: 1px solid #2b2b36;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.key-badge { background: #3b82f6; color: #fff; }
+.pts-badge { background: #2c2c3a; color: #fbbf24; }
+
+.meta { color: #a0a0b0; font-size: 0.9rem; }
+
+.links-row { margin-top: 12px; }
+
+.btn-link {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.mod-btn { background: #ff2a85; color: #fff; }
+.unreleased-tag { background: #2c2c38; color: #999; }
+
+.video-list {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #2c2c38;
+  font-size: 0.9rem;
+}
+
+.video-list a {
+  color: #58a6ff;
+  text-decoration: none;
+  margin-right: 14px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.video-list a:hover { text-decoration: underline; }
