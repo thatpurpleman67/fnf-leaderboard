@@ -1,6 +1,6 @@
-// 1. PASTE YOUR GOOGLE SHEET ID AND GOOGLE FORM LINK HERE
+// 1. YOUR GOOGLE SHEET ID AND GOOGLE FORM LINK
 const SHEET_ID = "1Oo5MTM8-L9guQsf4Yawboz9crOUMUnsI9ywGs5LHL88";
-const GOOGLE_FORM_URL = "https://forms.gle/mZVc2SnYGg7fti8J9";
+const GOOGLE_FORM_URL = "https://forms.gle/1UNYfd82Pyw482xj9";
 
 document.getElementById("submit-btn").href = GOOGLE_FORM_URL;
 const SHEET_URL = `https://opensheet.elk.sh/1Oo5MTM8-L9guQsf4Yawboz9crOUMUnsI9ywGs5LHL88/Songs`;
@@ -8,20 +8,23 @@ const SHEET_URL = `https://opensheet.elk.sh/1Oo5MTM8-L9guQsf4Yawboz9crOUMUnsI9yw
 let allSongs = [];
 let currentTab = "4k";
 
-function calculatePoints(rank, totalInCategory, customPoints) {
+// Points scale by Star Tier (1★ to 6★) + Rank inside the category, or CustomPoints
+function calculatePoints(rank, totalInCategory, stars, customPoints) {
   if (customPoints && !isNaN(parseInt(customPoints, 10))) {
     return parseInt(customPoints, 10);
   }
 
-  const maxPts = 350;
-  const minPts = 15;
+  // Base points per Star Tier (1★ = 50, 2★ = 100, 3★ = 175, 4★ = 275, 5★ = 400, 6★ = 600)
+  const starBase = { 1: 50, 2: 100, 3: 175, 4: 275, 5: 400, 6: 600 };
+  const base = starBase[stars] || 50;
 
-  if (totalInCategory <= 1) return maxPts;
+  if (totalInCategory <= 1) return base;
 
+  // Higher rank gives up to +50% bonus on top of the Star Tier base
   const progress = (rank - 1) / (totalInCategory - 1);
-  const score = minPts + (maxPts - minPts) * Math.pow(1 - progress, 2.2);
+  const rankMultiplier = 1 + 0.5 * Math.pow(1 - progress, 2);
 
-  return Math.round(score);
+  return Math.round(base * rankMultiplier);
 }
 
 function parseVideos(videoString) {
@@ -51,16 +54,18 @@ async function loadData() {
       const cat = (row.Category || "").toLowerCase().trim();
       const rank = parseInt(row.Rank, 10) || 999;
       const total = categoryCounts[cat] || 1;
+      const stars = Math.min(6, Math.max(1, parseInt(row.Stars, 10) || 1));
 
       return {
         category: cat,
         rank: rank,
+        stars: stars,
         keys: (row.Keys || "?K").trim(),
         name: (row.Name || "Unnamed Song").trim(),
         charter: (row.Charter || "Unknown").trim(),
         notes: (row.Notes || "").trim(),
         modUrl: (row.ModUrl || "").trim(),
-        points: calculatePoints(rank, total, row.CustomPoints),
+        points: calculatePoints(rank, total, stars, row.CustomPoints),
         videos: parseVideos(row.Videos)
       };
     });
@@ -104,6 +109,7 @@ function render() {
       <div class="card-header">
         <h2>#${song.rank} — ${song.name}</h2>
         <div class="badges">
+          <span class="badge star-badge star-${song.stars}">${song.stars}★</span>
           <span class="badge key-badge">${song.keys}</span>
           <span class="badge pts-badge">${song.points} pts</span>
         </div>
@@ -125,7 +131,7 @@ function renderLeaderboard(container) {
       if (!playerMap[v.player]) {
         playerMap[v.player] = { name: v.player, points: 0, clears: [] };
       }
-      const songLabel = `${song.name} (${song.keys})`;
+      const songLabel = `${song.name} [${song.stars}★ ${song.keys}]`;
       if (!playerMap[v.player].clears.includes(songLabel)) {
         playerMap[v.player].points += song.points;
         playerMap[v.player].clears.push(songLabel);
