@@ -125,3 +125,12 @@ body {
 }
 
 .video-list a:hover { text-decoration: underline; }
+
+/* 6-Tier Star Rating Badges */
+.star-badge { font-weight: bold; }
+.star-1 { background: #3f3f46; color: #e4e4e7; } /* 1★ Gray */
+.star-2 { background: #15803d; color: #dcfce7; } /* 2★ Green */
+.star-3 { background: #0369a1; color: #e0f2fe; } /* 3★ Blue */
+.star-4 { background: #7e22ce; color: #f3e8ff; } /* 4★ Purple */
+.star-5 { background: #b91c1c; color: #fee2e2; } /* 5★ Crimson */
+.star-6 { background: linear-gradient(45deg, #ff2a85, #f59e0b); color: #fff; } /* 6★ Mythic */
